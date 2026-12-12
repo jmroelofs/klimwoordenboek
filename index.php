@@ -51,8 +51,7 @@
     date_default_timezone_set('Europe/Amsterdam');
     $formattedLastEdited = $contentFile
         |> filemtime(...)
-        |> new IntlDateFormatter('nl_NL', IntlDateFormatter::LONG, IntlDateFormatter::NONE)
-            ->format(...);
+        |> new IntlDateFormatter('nl_NL', IntlDateFormatter::LONG, IntlDateFormatter::NONE)->format(...);
     $AtomLastEdited = date(
         DATE_ATOM,
         $contentFile |> filemtime(...)
@@ -60,8 +59,7 @@
 
     $mailAddress = strtr(
         'jmartinr@home.nl',
-        json_decode(file_get_contents('json/rotTable.json'), true)
-            |> array_flip(...)
+        json_decode(file_get_contents('json/rotTable.json'), true) |> array_flip(...)
     );
 ?>
 <!DOCTYPE html>
