@@ -1,12 +1,13 @@
 export default function activeLink(links) {
-    let activeLink;
+    let currentLink;
 
-    const setActive = event => {
-        activeLink?.classList.remove('active-link');
-        (activeLink = [...links].find(link => link.href === event.newURL))
+    const setActive = () => {
+        currentLink
+            ?.classList.remove('active-link');
+        (currentLink = [...links].find(link => link.hash === window.location.hash))
             ?.classList.add('active-link');
     }
 
-    setActive({ newURL: window.location.href });
+    setActive();
     window.addEventListener('hashchange', setActive, { passive: true });
 }
