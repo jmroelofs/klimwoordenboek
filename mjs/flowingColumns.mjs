@@ -1,6 +1,6 @@
 import { throttle } from './es-toolkit/throttle.mjs';
 
-class FlowingColumns {
+export default class FlowingColumns {
     constructor() {
         this.#column = document.querySelector('.continuous-column')
 
@@ -14,7 +14,8 @@ class FlowingColumns {
 
         [this.#lineHeight, this.#paddingTop, this.#paddingBottom] =
             ['line-height', 'padding-top', 'padding-bottom']
-                .map(property => columnProperties.getPropertyValue(property)).map(parseFloat);
+                .map(property => columnProperties.getPropertyValue(property))
+                .map(parseFloat);
         [this.#container, this.#spacer] =
             ['#column-container', '#spacer']
                 .map(selector => this.#column.querySelector(selector));
@@ -29,7 +30,6 @@ class FlowingColumns {
             window.addEventListener(event, throttledFlowColumns, { passive: true });
         });
         document.fonts.ready.then(throttledFlowColumns);
-
         throttledFlowColumns();
     }
 
@@ -77,5 +77,3 @@ class FlowingColumns {
             `--spacer-display: ${wantedBottomOffset > 0 ? 'block' : 'none'};`;
     };
 }
-
-export default FlowingColumns;
