@@ -303,7 +303,7 @@ dfn {
     display: none;
 }
 
-@media screen and (width > 800px) and (device-width >= 750px) {
+@media screen and (width > 800px) {
     .continuous-column {
         column-count: 2;
         column-gap: #{$raw-gap}cqw;
