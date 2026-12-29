@@ -3,7 +3,7 @@
   "description": "Klimwoordenboek Frans & Engels",
   "scripts": {
     "build": "npm-run-all copy esbuild sass",
-    "copy": "cp -uv node_modules/es-toolkit/dist/function/throttle.mjs node_modules/es-toolkit/dist/function/debounce.mjs mjs/es-toolkit",
+    "copy": "cp -uv node_modules/es-toolkit/dist/function/throttle.mjs mjs/es-toolkit",
     "sass": "sass --style=compressed --no-charset scss:.",
     "esbuild": "esbuild mjs/main.mjs --bundle --format=esm --minify --sourcemap --outdir=js",
     "watch": "npm-run-all -p watch:*",
@@ -11,7 +11,7 @@
     "watch:esbuild": "esbuild mjs/main.mjs --bundle --watch --format=esm --minify --sourcemap --outdir=js"
   },
   "dependencies": {
-    "es-toolkit": "^1.52.0"
+    "es-toolkit": "^1.54.0"
   },
   "devDependencies": {
     "esbuild": "0.28.2"
