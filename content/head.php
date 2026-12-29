@@ -22,8 +22,7 @@
 <meta property="og:url" content="<?php echo $contentUrl; ?>">
 <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="fonts/newsreader-v26-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="fonts/newsreader-v26-italic.woff2">
-<link rel="modulepreload" href="js/flowingColumns.js">
-<link rel="modulepreload" href="js/activeLink.js">
+<link rel="modulepreload" href="js/main.js">
 <style><?php include 'main.css'; ?></style>
 <link rel="author" href="https://www.roelofs-coaching.nl/">
 <link rel="canonical" href="<?php echo $contentUrl; ?>">
@@ -31,20 +30,8 @@
 <link rel="icon" sizes="192x192" href="images/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <script type="module">
-import table from './json/rotTable.json' with { type: 'json' };
-import FlowingColumns from './js/flowingColumns.js';
-import activeLink from './js/activeLink.js';
-
-new FlowingColumns();
-
-activeLink(document.querySelectorAll('#alphabet a'));
-
-document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]')
-    .forEach(mailLink => mailLink.href = mailLink.href
-        .replace(
-            /(?<=mailto:|tel:).*/,
-            source => [...source].map(char => table[char] ?? char).join('')
-    ));
+import Main from './js/main.js';
+new Main();
 </script>
 <?php include 'content/analytics.php'; ?>
 <script type="application/ld+json">
